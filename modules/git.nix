@@ -42,5 +42,10 @@ mulib.module {
       keyword = "Gps";
       snippet = "git push";
     }
+    {
+      name = "git switch -c";
+      keyword = "Gnb";
+      snippet = "git switch -c {{new_branch_name}}";
+    }
   ];
 }
