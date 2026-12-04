@@ -17,20 +17,63 @@ mulib.module {
       lfs.enable = true;
 
       settings = {
-        user.name = constants.username;
-        user.email = constants.useremail;
-        pull.rebase = true;
-        push.autoSetupRemote = true;
+        user = {
+          name = constants.username;
+          email = constants.useremail;
+        };
+
+        init.defaultBranch = "main";
+
+        pull = {
+          rebase = false;
+          ff = "only";
+        };
+
+        push = {
+          default = "simple";
+          autoSetupRemote = true;
+        };
+
+        fetch.prune = true;
+
         merge.conflictStyle = "zdiff3";
+
+        rerere = {
+          enabled = true;
+          autoupdate = false;
+        };
+
+        diff = {
+          algorithm = "histogram";
+          colorMoved = "default";
+        };
+
+        commit.verbose = true;
+        help.autocorrect = 0;
+
+        branch.sort = "-committerdate";
+        tag.sort = "version:refname";
+
+        status = {
+          branch = true;
+          showStash = true;
+        };
+
+        column.ui = "auto";
+
+        rebase = {
+          autoSquash = true;
+          autoStash = false;
+        };
       };
     };
   };
 
   send.zenoSnippets = [
     {
-      name = "git add .";
+      name = "git add -p .";
       keyword = "Gad";
-      snippet = "git add .";
+      snippet = "git add -p .";
     }
     {
       name = "git commit";
