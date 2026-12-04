@@ -147,5 +147,13 @@ mulib.module {
         keyword = "Grm";
         snippet = "git show --remerge-diff HEAD";
       }
+      {
+        keyword = "Gfx";
+        snippet = "git-fixup";
+      }
+      {
+        keyword = "Grb";
+        snippet = "git-rebase-interactive";
+      }
     ];
 }

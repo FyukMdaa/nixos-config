@@ -108,6 +108,32 @@ mulib.module {
         function mkcd() {
           mkdir -p "$1" && cd "$1"
         }
+
+        git-fixup() {
+          local commit
+
+          commit=$(git log --oneline --no-merges |
+            fzf --no-multi \
+              --prompt="Fixup> " \
+              --preview='git show --color=always {1}' |
+            cut -d ' ' -f1)
+
+          [[ -n "$commit" ]] || return 0
+
+          git commit --fixup="$commit"
+        }
+        git-rebase-interactive() {
+          local branch
+
+          branch=$(git branch --format='%(refname:short)' |
+            fzf --no-multi \
+              --prompt="Rebase onto> " \
+              --preview='git log --oneline -15 {}')
+
+          [[ -n "$branch" ]] || return 0
+
+          git rebase -i --autosquash "$branch"
+        }
       '';
     };
 
