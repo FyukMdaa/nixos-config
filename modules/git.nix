@@ -21,6 +21,7 @@ mulib.module {
         user.email = constants.useremail;
         pull.rebase = true;
         push.autoSetupRemote = true;
+        merge.conflictStyle = "zdiff3";
       };
     };
   };
