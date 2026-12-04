@@ -105,7 +105,7 @@ mulib.module {
       }
       {
         keyword = "Gcm";
-        snippet = "git commit";
+        snippet = "git commit -m \"{{commit_message}}\"";
       }
       {
         keyword = "Gca";
