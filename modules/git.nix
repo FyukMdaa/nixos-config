@@ -69,26 +69,83 @@ mulib.module {
     };
   };
 
-  send.zenoSnippets = [
-    {
-      name = "git add -p .";
-      keyword = "Gad";
-      snippet = "git add -p .";
-    }
-    {
-      name = "git commit";
-      keyword = "Gcm";
-      snippet = "git commit -m \"{{commit_message}}\"";
-    }
-    {
-      name = "git push";
-      keyword = "Gps";
-      snippet = "git push";
-    }
-    {
-      name = "git switch -c";
-      keyword = "Gnb";
-      snippet = "git switch -c {{new_branch_name}}";
-    }
-  ];
+  send.zenoSnippets =
+    map
+    ({
+      keyword,
+      snippet,
+    }: {
+      name = snippet;
+      inherit keyword snippet;
+    })
+    [
+      {
+        keyword = "Gst";
+        snippet = "git status --short --branch";
+      }
+      {
+        keyword = "Gad";
+        snippet = "git add -p";
+      }
+      {
+        keyword = "Gdf";
+        snippet = "git diff";
+      }
+      {
+        keyword = "Gds";
+        snippet = "git diff --cached";
+      }
+      {
+        keyword = "Gdc";
+        snippet = "git diff --cached --check";
+      }
+      {
+        keyword = "Gun";
+        snippet = "git restore --staged {{file}}";
+      }
+      {
+        keyword = "Gcm";
+        snippet = "git commit";
+      }
+      {
+        keyword = "Gca";
+        snippet = "git commit --amend";
+      }
+      {
+        keyword = "Gps";
+        snippet = "git push";
+      }
+      {
+        keyword = "Gft";
+        snippet = "git fetch";
+      }
+      {
+        keyword = "Gpl";
+        snippet = "git pull --ff-only";
+      }
+      {
+        keyword = "Gnb";
+        snippet = "git switch -c {{new_branch_name}}";
+      }
+      {
+        keyword = "Gsw";
+        snippet = "git switch {{branch_name}}";
+      }
+      {
+        keyword = "Gbl";
+        snippet = "git branch -vv";
+      }
+      {
+        keyword = "Glg";
+        snippet = "git log --graph --oneline --decorate --all";
+      }
+      {
+        keyword = "Gcf";
+        snippet = "git diff --name-only --diff-filter=U";
+      }
+      {
+        keyword = "Grm";
+        snippet = "git show --remerge-diff HEAD";
+      }
+    ];
 }
