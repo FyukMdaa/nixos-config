@@ -1,10 +1,15 @@
-{ mulib, host, pkgs, ... }:
+{
+  mulib,
+  host,
+  pkgs,
+  ...
+}:
 mulib.module {
   name = "ghq";
 
-  options.enable = [ host.feat.cli ];
+  options.enable = [host.feat.cli];
 
   home = {
-    home.packages = with pkgs; [ ghq ];
+    home.packages = with pkgs; [ghq];
   };
 }

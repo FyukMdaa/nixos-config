@@ -1,4 +1,4 @@
-{ mulib, ... }:
+{mulib, ...}:
 mulib.host {
   name = "Inspiron14-5445";
 

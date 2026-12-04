@@ -1,8 +1,12 @@
-{ mulib, host, ... }:
+{
+  mulib,
+  host,
+  ...
+}:
 mulib.module {
   name = "fd";
 
-  options.enable = [ host.feat.cli ];
+  options.enable = [host.feat.cli];
 
   home = {
     programs.fd = {

@@ -1,4 +1,8 @@
-{ mulib, lib, ... }:
+{
+  mulib,
+  lib,
+  ...
+}:
 mulib.module {
   name = "boot";
 
@@ -6,12 +10,12 @@ mulib.module {
     enable = mulib.bool.true;
 
     loader = lib.mkOption {
-      type = lib.types.enum [ "systemd-boot" "grub" ];
+      type = lib.types.enum ["systemd-boot" "grub"];
       default = "systemd-boot";
     };
   };
 
-  always.os = { opt, ... }: {
+  always.os = {opt, ...}: {
     boot = {
       loader = {
         systemd-boot = lib.mkIf (opt.loader == "systemd-boot") {

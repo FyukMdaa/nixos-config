@@ -1,4 +1,9 @@
-{ mulib, lib, pkgs, ... }:
+{
+  mulib,
+  lib,
+  pkgs,
+  ...
+}:
 mulib.host {
   name = "Inspiron14-5445";
 
@@ -10,6 +15,6 @@ mulib.host {
       pkiBundle = "/etc/secureboot";
     };
 
-    environment.systemPackages = [ pkgs.stable.sbctl ];
+    environment.systemPackages = [pkgs.stable.sbctl];
   };
 }

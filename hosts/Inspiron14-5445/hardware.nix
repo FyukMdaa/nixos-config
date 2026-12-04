@@ -1,4 +1,8 @@
-{ mulib, modulesPath, ... }:
+{
+  mulib,
+  modulesPath,
+  ...
+}:
 mulib.host {
   name = "Inspiron14-5445";
 
@@ -15,12 +19,12 @@ mulib.host {
         "usbhid"
         "sd_mod"
       ];
-      initrd.kernelModules = [ ];
-      kernelModules = [ "kvm-amd" ];
-      extraModulePackages = [ ];
+      initrd.kernelModules = [];
+      kernelModules = ["kvm-amd"];
+      extraModulePackages = [];
     };
 
-    swapDevices = [ ];
+    swapDevices = [];
 
     hardware.facter.reportPath = ./facter.json;
   };

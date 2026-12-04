@@ -1,10 +1,15 @@
-{ mulib, host, pkgs, ... }:
+{
+  mulib,
+  host,
+  pkgs,
+  ...
+}:
 mulib.module {
   name = "direnv";
 
-  options.enable = [ host.feat.cli ];
+  options.enable = [host.feat.cli];
 
-  os.environment.systemPackages = [ pkgs.git ];
+  os.environment.systemPackages = [pkgs.git];
 
   home = {
     programs.direnv = {

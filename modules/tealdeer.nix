@@ -1,8 +1,12 @@
-{ mulib, host, ... }:
+{
+  mulib,
+  host,
+  ...
+}:
 mulib.module {
   name = "tealdeer";
 
-  options.enable = [ host.feat.cli ];
+  options.enable = [host.feat.cli];
 
   home = {
     programs.tealdeer = {
@@ -14,11 +18,11 @@ mulib.module {
           show_title = true;
         };
         search = {
-          languages = [ "ja" "en" ];
+          languages = ["ja" "en"];
         };
         updates = {
           auto_update = true;
-          download_languages = [ "ja" "en" ];
+          download_languages = ["ja" "en"];
         };
       };
     };

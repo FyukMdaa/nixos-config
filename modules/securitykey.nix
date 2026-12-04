@@ -1,10 +1,16 @@
-{ mulib, host, pkgs, lib, ... }:
+{
+  mulib,
+  host,
+  pkgs,
+  lib,
+  ...
+}:
 mulib.module {
   name = "securitykey";
 
-  options.enable = [ host.feat.token2 ];
+  options.enable = [host.feat.token2];
 
-  os = { myconfig, ... }: let
+  os = {myconfig, ...}: let
     inherit (myconfig.constants) username;
 
     pivHookScript = pkgs.writeShellScript "piv-ssh-hook" ''
@@ -90,7 +96,7 @@ mulib.module {
       Unit.Description = "Remove Token2 PIV key from ssh-agent";
       Service = {
         Type = "oneshot";
-        Environment = [ "SSH_AUTH_SOCK=%t/ssh-agent" ];
+        Environment = ["SSH_AUTH_SOCK=%t/ssh-agent"];
         ExecStart = "${pkgs.openssh}/bin/ssh-add -e /run/current-system/sw/lib/onepin-opensc-pkcs11.so";
         StandardOutput = "journal";
         StandardError = "journal";
@@ -99,7 +105,7 @@ mulib.module {
 
     services.gnome-keyring = {
       enable = true;
-      components = [ "secrets" ];
+      components = ["secrets"];
     };
   };
 }

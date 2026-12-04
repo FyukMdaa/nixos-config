@@ -1,8 +1,12 @@
-{ mulib, host, ... }:
+{
+  mulib,
+  host,
+  ...
+}:
 mulib.module {
   name = "bluetooth";
 
-  options.enable = [ host.type.laptop ];
+  options.enable = [host.type.laptop];
 
   os = {
     hardware.bluetooth = {

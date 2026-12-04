@@ -1,5 +1,9 @@
 # overlays/opensc-token2.nix — OpenSC overlay for Token2 PIN+ Series
-{ mulib, inputs, ... }:
+{
+  mulib,
+  inputs,
+  ...
+}:
 mulib.overlay {
   name = "opensc-token2-overlay";
   overlay = final: prev: {
@@ -14,19 +18,25 @@ mulib.overlay {
         hash = "sha256-aernIdjALHp5I0EAcUi3DfKKqRs1qt/r+cpdlf88EZA=";
       };
 
-      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
-        final.autoreconfHook
-        final.pkg-config
-      ];
+      nativeBuildInputs =
+        (old.nativeBuildInputs or [])
+        ++ [
+          final.autoreconfHook
+          final.pkg-config
+        ];
 
-      patches = builtins.filter
+      patches =
+        builtins.filter
         (p: !(final.lib.hasInfix "CVE-2026-10275" (toString p)))
-        (old.patches or [ ]);
+        (old.patches or []);
 
-      env = (old.env or { }) // {
-        NIX_CFLAGS_COMPILE = (old.env.NIX_CFLAGS_COMPILE or "")
-          + " -I${final.pcsclite.dev}/include/PCSC";
-      };
+      env =
+        (old.env or {})
+        // {
+          NIX_CFLAGS_COMPILE =
+            (old.env.NIX_CFLAGS_COMPILE or "")
+            + " -I${final.pcsclite.dev}/include/PCSC";
+        };
 
       preConfigure = ''
         ${old.preConfigure or ""}

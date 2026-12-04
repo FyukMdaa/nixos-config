@@ -1,4 +1,11 @@
-{ mulib, host, inputs, lib, pkgs, ... }:
+{
+  mulib,
+  host,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 mulib.module {
   name = "nix-alien";
 

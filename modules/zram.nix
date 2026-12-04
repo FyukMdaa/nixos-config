@@ -1,4 +1,4 @@
-{ mulib, ... }:
+{mulib, ...}:
 mulib.module {
   name = "zram";
 
@@ -7,7 +7,7 @@ mulib.module {
     zramPercent = mulib.int 25;
   };
 
-  os = { opt, ... }: {
+  os = {opt, ...}: {
     zramSwap = {
       enable = true;
       algorithm = "zstd";

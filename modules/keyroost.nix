@@ -1,10 +1,15 @@
-{ mulib, host, pkgs, ... }:
+{
+  mulib,
+  host,
+  pkgs,
+  ...
+}:
 mulib.module {
   name = "keyroost";
 
-  options.enable = [ host.feat.token2 ];
+  options.enable = [host.feat.token2];
 
   home = {
-    home.packages = with pkgs; [ keyroost ];
+    home.packages = with pkgs; [keyroost];
   };
 }

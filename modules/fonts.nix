@@ -1,8 +1,13 @@
-{ mulib, host, pkgs, ... }:
+{
+  mulib,
+  host,
+  pkgs,
+  ...
+}:
 mulib.module {
   name = "fonts";
 
-  options.enable = [ host.feat.gui ];
+  options.enable = [host.feat.gui];
 
   os = {
     fonts = {
@@ -31,10 +36,10 @@ mulib.module {
       fontconfig = {
         enable = true;
         defaultFonts = {
-          serif = [ "Noto Serif CJK JP" "Noto Color Emoji" ];
-          sansSerif = [ "Noto Sans CJK JP" "Noto Color Emoji" ];
-          monospace = [ "SF Mono Square Regular" "Noto Color Emoji" ];
-          emoji = [ "Noto Color Emoji" ];
+          serif = ["Noto Serif CJK JP" "Noto Color Emoji"];
+          sansSerif = ["Noto Sans CJK JP" "Noto Color Emoji"];
+          monospace = ["SF Mono Square Regular" "Noto Color Emoji"];
+          emoji = ["Noto Color Emoji"];
         };
       };
     };

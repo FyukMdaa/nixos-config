@@ -1,11 +1,16 @@
-{ mulib, host, inputs, ... }:
+{
+  mulib,
+  host,
+  inputs,
+  ...
+}:
 mulib.module {
   name = "floorp";
 
-  options.enable = [ host.feat.gui ];
+  options.enable = [host.feat.gui];
 
   always.home = {
-    imports = [ inputs.floorp.homeModules.floorp ];
+    imports = [inputs.floorp.homeModules.floorp];
   };
 
   home = {
@@ -16,7 +21,7 @@ mulib.module {
       enable = true;
       natsumi = {
         enable = true;
-        profiles = [ "13tdjlmq.default" ];
+        profiles = ["13tdjlmq.default"];
         append.enable = true;
       };
     };

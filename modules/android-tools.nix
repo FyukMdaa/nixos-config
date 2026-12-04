@@ -1,10 +1,15 @@
-{ mulib, host, pkgs, ... }:
+{
+  mulib,
+  host,
+  pkgs,
+  ...
+}:
 mulib.module {
   name = "android-tools";
 
-  options.enable = [ host.feat.android-dev ];
+  options.enable = [host.feat.android-dev];
 
   home = {
-    home.packages = with pkgs; [ android-tools ];
+    home.packages = with pkgs; [android-tools];
   };
 }

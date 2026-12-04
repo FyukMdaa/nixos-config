@@ -1,11 +1,15 @@
-{ mulib, inputs, ... }:
+{
+  mulib,
+  inputs,
+  ...
+}:
 mulib.module {
   name = "emacs";
 
   options.enable = mulib.bool.false;
 
   always.home = {
-    imports = [ inputs.emacs-config.homeModules.default ];
+    imports = [inputs.emacs-config.homeModules.default];
   };
 
   home = {

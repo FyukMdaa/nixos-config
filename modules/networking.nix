@@ -1,18 +1,27 @@
-{ mulib, host, lib, ... }:
+{
+  mulib,
+  host,
+  lib,
+  ...
+}:
 mulib.module {
   name = "networking";
 
   options = {
     enable = mulib.bool.true;
 
-    nameservers = mulib.listOf mulib.type.str [ "1.1.1.1" "8.8.8.8" ];
+    nameservers = mulib.listOf mulib.type.str ["1.1.1.1" "8.8.8.8"];
     hosts = lib.mkOption {
       type = lib.types.attrsOf (lib.types.listOf lib.types.str);
-      default = { };
+      default = {};
     };
   };
 
-  always.os = { opt, myconfig, ... }: let
+  always.os = {
+    opt,
+    myconfig,
+    ...
+  }: let
     inherit (myconfig.constants) username;
   in {
     networking = {
@@ -20,7 +29,7 @@ mulib.module {
 
       firewall = {
         enable = true;
-        allowedTCPPorts = [ 22 ];
+        allowedTCPPorts = [22];
       };
 
       networkmanager = {
@@ -33,6 +42,6 @@ mulib.module {
 
     hardware.usb-modeswitch.enable = true;
 
-    users.users.${username}.extraGroups = [ "networkmanager" ];
+    users.users.${username}.extraGroups = ["networkmanager"];
   };
 }

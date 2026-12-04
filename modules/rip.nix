@@ -1,10 +1,15 @@
-{ mulib, host, pkgs, ... }:
+{
+  mulib,
+  host,
+  pkgs,
+  ...
+}:
 mulib.module {
   name = "rip";
 
-  options.enable = [ host.feat.cli ];
+  options.enable = [host.feat.cli];
 
   home = {
-    home.packages = with pkgs; [ rip2 ];
+    home.packages = with pkgs; [rip2];
   };
 }
