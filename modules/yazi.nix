@@ -27,7 +27,6 @@ mulib.module {
         rich-preview = rich-preview;
         jump-to-char = jump-to-char;
         mount = mount;
-        restore = restore;
         gvfs = gvfs;
         yafg = yafg;
       };
